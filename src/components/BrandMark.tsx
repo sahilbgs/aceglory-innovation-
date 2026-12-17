@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 interface BrandMarkProps {
@@ -8,14 +9,20 @@ export function BrandMark({ dark = false }: BrandMarkProps) {
   return (
     <Link href="/" className="inline-flex items-center gap-3 group focus:outline-none">
       <div
-        className={`flex h-10 w-10 items-center justify-center rounded-lg border font-heading text-base font-bold tracking-tight transition-colors ${
+        className={`flex h-10 w-10 items-center justify-center rounded-lg border p-1 transition-colors ${
           dark
-            ? "border-slate-700 bg-slate-800 text-white group-hover:border-blue-400"
-            : "border-blue-700 bg-blue-700 text-white group-hover:bg-blue-800"
+            ? "border-slate-700 bg-white group-hover:border-blue-400"
+            : "border-slate-200 bg-white shadow-2xs group-hover:border-blue-400"
         }`}
-        aria-hidden="true"
       >
-        AG
+        <Image
+          src="/images/logo-mark.png"
+          alt="AceGlory Innovations logo"
+          width={36}
+          height={36}
+          className="h-full w-full object-contain"
+          priority
+        />
       </div>
       <div className="flex flex-col leading-tight">
         <span

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Send } from "lucide-react";
 import { OPEN_ROLES, TRAINING_TRACKS } from "@/data/careers";
+import { SITE_CONFIG } from "@/data/site";
 
 export function CareerForm({ initialInterest = "" }: { initialInterest?: string }) {
   const [name, setName] = useState("");
@@ -13,12 +14,33 @@ export function CareerForm({ initialInterest = "" }: { initialInterest?: string 
   );
   const [portfolioUrl, setPortfolioUrl] = useState("");
   const [note, setNote] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-    setSubmitted(true);
+    if (!name.trim() || !email.trim() || !phone.trim()) return;
+
+    setSubmitting(true);
+    setErrorMsg("");
+    try {
+      const res = await fetch("/api/careers/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, interest, portfolioUrl, note }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || "Could not submit application. Please try again.");
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
+      setErrorMsg("Network error. You can also email your resume directly.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -26,20 +48,20 @@ export function CareerForm({ initialInterest = "" }: { initialInterest?: string 
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-7 text-slate-800">
         <div className="flex items-center gap-2.5 text-emerald-800">
           <CheckCircle2 className="h-6 w-6" />
-          <h3 className="font-heading text-lg font-bold">Application Details Recorded</h3>
+          <h3 className="font-heading text-lg font-bold">Application Saved &amp; Recorded</h3>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-slate-700">
           Thank you, <strong>{name}</strong>. Your interest in{" "}
-          <strong>{interest}</strong> has been prepared. Our hiring and training team reviews
+          <strong>{interest}</strong> has been saved. Our hiring and training team reviews
           applications within 2–3 business days.
         </p>
         <p className="mt-2 text-xs text-slate-600">
           You can also email your resume directly to{" "}
           <a
-            href="mailto:careers@acegloryinnovations.com"
+            href={`mailto:${SITE_CONFIG.contact.careersEmail}`}
             className="font-semibold text-blue-700 underline"
           >
-            careers@acegloryinnovations.com
+            {SITE_CONFIG.contact.careersEmail}
           </a>
           .
         </p>
@@ -73,6 +95,12 @@ export function CareerForm({ initialInterest = "" }: { initialInterest?: string 
         Share your preferred track and background. No automated rejection—a real team member reviews
         every submission.
       </p>
+
+      {errorMsg && (
+        <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
+          {errorMsg}
+        </div>
+      )}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
@@ -115,7 +143,7 @@ export function CareerForm({ initialInterest = "" }: { initialInterest?: string 
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 98765 43210"
+            placeholder={SITE_CONFIG.contact.phoneDisplay}
             className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
           />
         </div>
@@ -178,10 +206,11 @@ export function CareerForm({ initialInterest = "" }: { initialInterest?: string 
 
       <button
         type="submit"
-        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+        disabled={submitting}
+        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800 disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
-        Submit Application
+        {submitting ? "Submitting..." : "Submit Application"}
       </button>
     </form>
   );

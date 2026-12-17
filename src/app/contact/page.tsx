@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin, Clock, CheckCircle2 } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, CheckCircle2, MessageCircle } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { ContactForm } from "@/components/ContactForm";
+import { SaveVCardButton } from "@/components/SaveVCardButton";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -59,13 +60,19 @@ export default async function ContactPage({
 
                   <li className="flex items-start gap-3">
                     <Phone className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" />
-                    <div>
+                    <div className="flex flex-col gap-1">
                       <p className="text-xs font-semibold text-slate-500">Phone / WhatsApp</p>
                       <a
                         href={SITE_CONFIG.contact.phoneHref}
                         className="font-medium text-slate-900 hover:text-blue-700"
                       >
                         {SITE_CONFIG.contact.phoneDisplay}
+                      </a>
+                      <a
+                        href={SITE_CONFIG.contact.secondaryPhoneHref}
+                        className="font-medium text-slate-900 hover:text-blue-700"
+                      >
+                        {SITE_CONFIG.contact.secondaryPhoneDisplay}
                       </a>
                     </div>
                   </li>
@@ -89,6 +96,19 @@ export default async function ContactPage({
                     </div>
                   </li>
                 </ul>
+
+                <div className="mt-6 flex flex-wrap gap-3 border-t border-slate-100 pt-5">
+                  <a
+                    href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Chat on WhatsApp
+                  </a>
+                  <SaveVCardButton />
+                </div>
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">

@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { SITE_CONFIG } from "@/data/site";
 
 const inter = Inter({
@@ -18,11 +19,24 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.contact.website),
   title: {
     default: `${SITE_CONFIG.companyName} | ${SITE_CONFIG.tagline}`,
     template: `%s | ${SITE_CONFIG.companyName}`,
   },
   description: SITE_CONFIG.positioningLine,
+  icons: {
+    icon: "/images/logo-mark.png",
+    apple: "/images/logo-mark.png",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_CONFIG.contact.website,
+    siteName: SITE_CONFIG.companyName,
+    title: `${SITE_CONFIG.companyName} | ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.positioningLine,
+    images: [{ url: "/images/logo.png", alt: SITE_CONFIG.companyName }],
+  },
 };
 
 export default function RootLayout({
@@ -36,6 +50,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <WhatsAppFloat />
       </body>
     </html>
   );

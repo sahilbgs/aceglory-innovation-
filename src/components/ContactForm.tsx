@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, Send, MessageCircle } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 
 const INQUIRY_OPTIONS = [
@@ -30,23 +30,47 @@ export function ContactForm({ initialTopic = "" }: { initialTopic?: string }) {
       ? `Interested in: ${initialTopic}`
       : ""
   );
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
-    setSubmitted(true);
+
+    setSubmitting(true);
+    setErrorMsg("");
+    try {
+      const res = await fetch("/api/contact/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, company, topic, message }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || "Could not send inquiry. Please try again.");
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
+      setErrorMsg("Network error. You can also reach us directly via WhatsApp or phone.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
+    const waText = encodeURIComponent(
+      `Hi AceGlory Innovations, I just submitted an inquiry (${topic}) on your website. Name: ${name}, Phone: ${phone || "N/A"}.`
+    );
     return (
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-7 text-slate-800">
         <div className="flex items-center gap-2.5 text-emerald-800">
           <CheckCircle2 className="h-6 w-6" />
-          <h3 className="font-heading text-lg font-bold">Inquiry Received</h3>
+          <h3 className="font-heading text-lg font-bold">Inquiry Saved &amp; Received</h3>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-slate-700">
-          Thank you, <strong>{name}</strong>. We have noted your message regarding{" "}
+          Thank you, <strong>{name}</strong>. We have saved your message regarding{" "}
           <strong>{topic}</strong>. Our team typically responds{" "}
           <strong>{SITE_CONFIG.contact.responseTime.toLowerCase()}</strong>.
         </p>
@@ -64,20 +88,31 @@ export function ContactForm({ initialTopic = "" }: { initialTopic?: string }) {
           </a>
           .
         </p>
-        <button
-          type="button"
-          onClick={() => {
-            setSubmitted(false);
-            setName("");
-            setEmail("");
-            setPhone("");
-            setCompany("");
-            setMessage("");
-          }}
-          className="mt-5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
-        >
-          Send another message
-        </button>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a
+            href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}?text=${waText}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Fast-Track on WhatsApp
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitted(false);
+              setName("");
+              setEmail("");
+              setPhone("");
+              setCompany("");
+              setMessage("");
+            }}
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+          >
+            Send another message
+          </button>
+        </div>
       </div>
     );
   }
@@ -92,6 +127,12 @@ export function ContactForm({ initialTopic = "" }: { initialTopic?: string }) {
         Share what you need help with—whether it is a new website, custom CRM, product demo, or
         training inquiry.
       </p>
+
+      {errorMsg && (
+        <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
+          {errorMsg}
+        </div>
+      )}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
@@ -133,7 +174,7 @@ export function ContactForm({ initialTopic = "" }: { initialTopic?: string }) {
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 98765 43210"
+            placeholder={SITE_CONFIG.contact.phoneDisplay}
             className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
           />
         </div>
@@ -188,10 +229,11 @@ export function ContactForm({ initialTopic = "" }: { initialTopic?: string }) {
 
       <button
         type="submit"
-        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+        disabled={submitting}
+        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800 disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
-        Send Inquiry
+        {submitting ? "Sending..." : "Send Inquiry"}
       </button>
     </form>
   );

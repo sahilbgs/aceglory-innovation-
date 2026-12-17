@@ -18,8 +18,26 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
               {SITE_CONFIG.positioningLine}
             </p>
-            <div className="mt-5 inline-flex items-center gap-2 rounded-md border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-emerald-300">
-              Established Since {SITE_CONFIG.establishedYear}
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2 rounded-md border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-emerald-300">
+                Established Since {SITE_CONFIG.establishedYear}
+              </div>
+              <a
+                href={SITE_CONFIG.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-blue-400 hover:text-white"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={SITE_CONFIG.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-pink-400 hover:text-white"
+              >
+                Instagram
+              </a>
             </div>
           </div>
 
@@ -78,9 +96,14 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
-                <a href={SITE_CONFIG.contact.phoneHref} className="hover:text-white">
-                  {SITE_CONFIG.contact.phoneDisplay}
-                </a>
+                <div className="flex flex-col gap-1">
+                  <a href={SITE_CONFIG.contact.phoneHref} className="hover:text-white">
+                    {SITE_CONFIG.contact.phoneDisplay}
+                  </a>
+                  <a href={SITE_CONFIG.contact.secondaryPhoneHref} className="hover:text-white">
+                    {SITE_CONFIG.contact.secondaryPhoneDisplay}
+                  </a>
+                </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
