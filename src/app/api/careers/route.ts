@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { saveSubmission } from "@/lib/submissions";
+import { syncToFirebaseAndNotify } from "@/lib/firebaseSync";
 
 export async function POST(request: Request) {
   try {
@@ -18,19 +19,51 @@ export async function POST(request: Request) {
       );
     }
 
+    const lower = interest.toLowerCase();
+    const appKind = lower.includes("intern")
+      ? "Internship"
+      : lower.includes("training")
+        ? "Training"
+        : "Job";
+
     const record = await saveSubmission("careers", {
       name,
       email,
       phone,
       interest,
+      position: interest,
+      experience: appKind,
       portfolioUrl,
+      portfolio_link: portfolioUrl,
       note,
+      message: note,
+    });
+
+    const notifyResult = await syncToFirebaseAndNotify({
+      collection: "careers",
+      document: {
+        id: record.id,
+        name,
+        email,
+        phone,
+        position: interest,
+        interest,
+        experience: appKind,
+        portfolio_link: portfolioUrl,
+        message: note,
+        note,
+        date: record.date,
+        status: "new",
+      },
+      notificationTitle: `New ${appKind} Application`,
+      notificationBody: `${name} applied for ${interest || appKind}`,
     });
 
     return NextResponse.json({
       ok: true,
       id: record.id,
       submittedAt: record.submittedAt,
+      ...notifyResult,
     });
   } catch {
     return NextResponse.json(

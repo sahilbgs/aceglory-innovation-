@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { saveSubmission } from "@/lib/submissions";
+import { syncToFirebaseAndNotify } from "@/lib/firebaseSync";
 
 export async function POST(request: Request) {
   try {
@@ -24,13 +25,34 @@ export async function POST(request: Request) {
       phone,
       company,
       topic,
+      service: topic,
       message,
+    });
+
+    const snippet = message.length > 65 ? `${message.slice(0, 65)}...` : message;
+    const notifyResult = await syncToFirebaseAndNotify({
+      collection: "contacts",
+      document: {
+        id: record.id,
+        name,
+        email,
+        phone,
+        company,
+        service: topic,
+        topic,
+        message,
+        date: record.date,
+        status: "new",
+      },
+      notificationTitle: `New Inquiry: ${name}`,
+      notificationBody: `${topic}: ${snippet}`,
     });
 
     return NextResponse.json({
       ok: true,
       id: record.id,
       submittedAt: record.submittedAt,
+      ...notifyResult,
     });
   } catch {
     return NextResponse.json(
