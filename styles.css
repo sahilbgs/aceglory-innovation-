@@ -1,0 +1,622 @@
+/* ==========================================================================
+   AceGlory Innovations Global Stylesheet
+   Centralized styling for Glassmorphism, Liquid Blobs & Claymorphism
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Colors & Theme variables - Dark Mode (Default Navy Blue) */
+    --bg-dark: #0a192f;
+    --bg-surface: #0f223f;
+    --bg-surface-light: #172a45;
+    
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    
+    --neon-blue: #38bdf8; /* Ice Blue */
+    --neon-purple: #3b82f6; /* Royal Blue */
+    --neon-pink: #60a5fa; /* Soft Accent Blue */
+    --neon-gold: #f59e0b; /* Amber Accent */
+    
+    /* Glassmorphism Styles */
+    --glass-bg: linear-gradient(135deg, rgba(15, 34, 63, 0.7) 0%, rgba(10, 25, 47, 0.4) 100%);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --glass-border-top: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 8px 32px 0 rgba(2, 6, 23, 0.4);
+    
+    /* Input & Forms */
+    --input-bg: rgba(10, 25, 47, 0.6);
+    --input-border: rgba(255, 255, 255, 0.08);
+    
+    /* Claymorphism & Polymer Styles (Soft Tactile 3D) */
+    --clay-bg: rgba(15, 34, 63, 0.4);
+    --clay-shadow: 10px 10px 30px rgba(2, 6, 23, 0.35), inset 3px 3px 6px rgba(255, 255, 255, 0.05), inset -3px -3px 6px rgba(0, 0, 0, 0.35);
+    --clay-btn-bg: rgba(255, 255, 255, 0.02);
+    --clay-btn-shadow: 4px 4px 10px rgba(2, 6, 23, 0.3), inset 2px 2px 4px rgba(255, 255, 255, 0.04), inset -2px -2px 4px rgba(2, 6, 23, 0.3);
+    --clay-btn-hover: inset 2px 2px 4px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(2, 6, 23, 0.45);
+    
+    /* Navbar override in Dark mode */
+    --nav-bg: rgba(10, 25, 47, 0.85);
+    --nav-border: rgba(255, 255, 255, 0.04);
+}
+
+body.light-mode {
+    /* Colors & Theme variables - Light Mode (White & Navy Blue Neumorphic) */
+    --bg-dark: #f0f4f8; /* Cute soft blue-grey */
+    --bg-surface: #ffffff;
+    --bg-surface-light: #e2e8f0;
+    
+    --text-primary: #0a192f; /* Deep Navy text */
+    --text-secondary: #475569; /* Slate Navy text */
+    
+    --neon-blue: #0284c7; /* Navy Blue Accent */
+    --neon-purple: #1e3a8a; /* Deep Navy Blue */
+    --neon-pink: #2563eb; /* Royal Blue */
+    --neon-gold: #b45309; /* Amber / Brown Accent */
+    
+    /* Glassmorphism Styles */
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(163, 177, 198, 0.25);
+    --glass-border-top: rgba(255, 255, 255, 0.8);
+    --glass-shadow: 8px 8px 24px rgba(163, 177, 198, 0.2);
+    
+    /* Input & Forms */
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    
+    /* Claymorphism & Polymer Styles (Soft Neumorphic 3D) */
+    --clay-bg: #ffffff;
+    --clay-shadow: 9px 9px 20px rgba(163, 177, 198, 0.35), -9px -9px 20px rgba(255, 255, 255, 0.95), inset 3px 3px 6px rgba(255, 255, 255, 0.9), inset -3px -3px 6px rgba(163, 177, 198, 0.15);
+    --clay-btn-bg: #f1f5f9;
+    --clay-btn-shadow: 4px 4px 10px rgba(163, 177, 198, 0.35), -4px -4px 10px rgba(255, 255, 255, 0.95), inset 2px 2px 4px rgba(255, 255, 255, 0.9), inset -2px -2px 4px rgba(163, 177, 198, 0.15);
+    --clay-btn-hover: inset 3px 3px 6px rgba(163, 177, 198, 0.35), inset -3px -3px 6px rgba(255, 255, 255, 0.85);
+    
+    /* Navbar override in Light mode */
+    --nav-bg: rgba(240, 244, 248, 0.9);
+    --nav-border: rgba(163, 177, 198, 0.2);
+}
+
+/* ==========================================================================
+   Base Layout Styling
+   ========================================================================== */
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--text-secondary);
+    border-radius: 4px;
+    opacity: 0.3;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-blue);
+}
+
+/* Nav links styling transitions */
+nav {
+    background-color: var(--nav-bg) !important;
+    border-color: var(--nav-border) !important;
+}
+
+/* ==========================================================================
+   Liquid Background Blobs Animation System
+   ========================================================================== */
+
+.liquid-bg-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.liquid-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.12;
+    mix-blend-mode: screen;
+    animation: liquid-drift 25s infinite alternate ease-in-out;
+    transition: background-color 0.4s ease;
+}
+
+body.light-mode .liquid-blob {
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+}
+
+.blob-1 {
+    width: 450px;
+    height: 450px;
+    background-color: var(--neon-blue);
+    top: -10%;
+    left: 5%;
+    animation-duration: 30s;
+}
+
+.blob-2 {
+    width: 400px;
+    height: 400px;
+    background-color: var(--neon-purple);
+    bottom: -10%;
+    right: 5%;
+    animation-delay: -5s;
+    animation-duration: 25s;
+}
+
+.blob-3 {
+    width: 350px;
+    height: 350px;
+    background-color: var(--neon-pink);
+    top: 35%;
+    left: 45%;
+    animation-delay: -10s;
+    animation-duration: 20s;
+}
+
+@keyframes liquid-drift {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    33% {
+        transform: translate(40px, -60px) scale(1.1) rotate(120deg);
+    }
+    66% {
+        transform: translate(-30px, 30px) scale(0.95) rotate(240deg);
+    }
+    100% {
+        transform: translate(0, 0) scale(1) rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   Advanced Glassmorphism
+   ========================================================================== */
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-border-top);
+    box-shadow: var(--glass-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+    border-color: rgba(0, 243, 255, 0.25);
+    box-shadow: 0 12px 40px rgba(0, 243, 255, 0.12);
+}
+
+body.light-mode .glass-card:hover {
+    border-color: rgba(2, 132, 199, 0.3);
+    box-shadow: 0 12px 40px rgba(2, 132, 199, 0.12);
+}
+
+.glass-form {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    transition: all 0.4s ease;
+}
+
+/* ==========================================================================
+   Claymorphism & Soft Tactile Styles
+   ========================================================================== */
+
+.clay-card {
+    background: var(--clay-bg);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--clay-shadow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.clay-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 12px 12px 40px rgba(0, 0, 0, 0.4), 
+                inset 4px 4px 8px rgba(255, 255, 255, 0.08), 
+                inset -4px -4px 8px rgba(0, 0, 0, 0.4);
+    border-color: rgba(0, 243, 255, 0.2);
+}
+
+body.light-mode .clay-card:hover {
+    box-shadow: 10px 10px 25px rgba(0, 0, 0, 0.08), 
+                inset 3px 3px 6px rgba(255, 255, 255, 0.9), 
+                inset -3px -3px 6px rgba(0, 0, 0, 0.05);
+    border-color: rgba(2, 132, 199, 0.2);
+}
+
+.clay-btn {
+    background: var(--clay-btn-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    box-shadow: var(--clay-btn-shadow);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.clay-btn:hover {
+    transform: translateY(-1px);
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: 5px 5px 12px rgba(0, 0, 0, 0.2), var(--clay-btn-hover);
+}
+
+body.light-mode .clay-btn:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+    box-shadow: 5px 5px 12px rgba(0, 0, 0, 0.05), var(--clay-btn-hover);
+}
+
+.clay-btn:active {
+    transform: translateY(1px);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3), inset 1px 1px 2px rgba(255, 255, 255, 0.03), inset -1px -1px 2px rgba(0, 0, 0, 0.2);
+}
+
+body.light-mode .clay-btn:active {
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.08), inset 1px 1px 2px rgba(255, 255, 255, 0.8), inset -1px -1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.clay-input,
+.clay-select,
+.clay-textarea {
+    background-color: var(--input-bg) !important;
+    border: 1px solid var(--input-border) !important;
+    color: var(--text-primary) !important;
+    transition: all 0.3s ease;
+}
+
+.clay-input:focus,
+.clay-select:focus,
+.clay-textarea:focus {
+    border-color: var(--neon-blue) !important;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2) !important;
+    outline: none;
+}
+
+body.light-mode .clay-input:focus,
+body.light-mode .clay-select:focus,
+body.light-mode .clay-textarea:focus {
+    border-color: var(--neon-blue) !important;
+    box-shadow: 0 0 15px rgba(2, 132, 199, 0.15) !important;
+}
+
+/* ==========================================================================
+   Visual Utilities
+   ========================================================================== */
+
+/* Text Gradient */
+.gradient-text {
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Animation utilities */
+.animate-gradient {
+    background-size: 200% auto;
+    animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+    animation: float 6s ease-in-out 3s infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Showcase / Template Card Preview Simulator & Modals
+   ========================================================================== */
+
+.card-preview {
+    height: 320px;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.thumb-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    pointer-events: none;
+    background: #000;
+}
+
+.card-preview::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--bg-dark));
+    pointer-events: none;
+}
+
+body.light-mode .card-preview::after {
+    background: linear-gradient(to bottom, transparent, var(--bg-dark));
+}
+
+/* Modal / Simulator Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.phone-mockup {
+    width: 375px;
+    height: 780px;
+    max-height: 85vh;
+    background: #000;
+    border-radius: 40px;
+    border: 8px solid #1e293b;
+    position: relative;
+    box-shadow: 0 0 80px rgba(0, 243, 255, 0.25);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+body.light-mode .phone-mockup {
+    border-color: #cbd5e1;
+    box-shadow: 0 0 80px rgba(2, 132, 199, 0.15);
+}
+
+.phone-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 25px;
+    background: #1e293b;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    z-index: 10;
+}
+
+body.light-mode .phone-notch {
+    background: #cbd5e1;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 2001;
+}
+
+.close-modal:hover {
+    background: white;
+    color: black;
+    transform: rotate(90deg);
+}
+
+@media (max-width: 500px) {
+    .phone-mockup {
+        width: 100%;
+        height: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+        border: none;
+    }
+    .phone-notch {
+        display: none;
+    }
+    .close-modal {
+        top: 1rem;
+        right: 1rem;
+    }
+}
+
+/* ==========================================================================
+   Light Mode Compatibility Overrides
+   ========================================================================== */
+
+body.light-mode .text-white:not(.bg-gradient-to-r):not(.bg-blue-600):not(.bg-cyan-600):not(.bg-purple-600):not(.bg-brand-dark):not(button),
+body.light-mode .text-slate-100,
+body.light-mode .text-slate-200 {
+    color: var(--text-primary) !important;
+}
+
+body.light-mode .text-slate-300,
+body.light-mode .text-slate-400,
+body.light-mode .text-slate-500,
+body.light-mode .text-slate-600 {
+    color: var(--text-secondary) !important;
+}
+
+body.light-mode .bg-\[\#020617\],
+body.light-mode .bg-slate-950,
+body.light-mode .bg-gray-950,
+body.light-mode .bg-brand-dark {
+    background-color: var(--bg-dark) !important;
+}
+
+body.light-mode .bg-\[\#0f172a\],
+body.light-mode .bg-brand-surface\/30 {
+    background-color: var(--bg-surface) !important;
+}
+
+body.light-mode .bg-white\/5 {
+    background-color: var(--bg-surface-light) !important;
+}
+
+body.light-mode .border-white\/5,
+body.light-mode .border-white\/10 {
+    border-color: var(--nav-border) !important;
+}
+
+/* Fix for icons and gradients in light mode */
+body.light-mode .text-cyan-400,
+body.light-mode .text-neon-blue,
+body.light-mode .text-brand-accent {
+    color: var(--neon-blue) !important;
+}
+
+body.light-mode .text-purple-400,
+body.light-mode .text-neon-purple,
+body.light-mode .text-brand-secondary {
+    color: var(--neon-purple) !important;
+}
+
+body.light-mode .bg-gradient-to-r.from-blue-600.to-cyan-500,
+body.light-mode .bg-gradient-to-r.from-cyan-600.to-blue-600 {
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue)) !important;
+}
+
+body.light-mode .hover\:bg-white\/10:hover {
+    background-color: rgba(10, 25, 47, 0.04) !important;
+}
+
+body.light-mode .selection\:bg-neon-blue::selection {
+    background-color: var(--neon-blue) !important;
+    color: #ffffff !important;
+}
+body.light-mode select option,
+body.light-mode select optgroup {
+    background-color: var(--bg-dark) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Form inputs & options dropdown overrides */
+body.light-mode .text-yellow-400 {
+    color: var(--neon-gold) !important;
+}
+body.light-mode .bg-yellow-500\/20 {
+    background-color: rgba(180, 83, 9, 0.1) !important;
+}
+body.light-mode .border-yellow-500\/20 {
+    border-color: rgba(180, 83, 9, 0.15) !important;
+}
+
+body.light-mode .text-neon-pink,
+body.light-mode .text-pink-400 {
+    color: var(--neon-pink) !important;
+}
+body.light-mode .bg-neon-pink {
+    background-color: var(--neon-pink) !important;
+}
+body.light-mode .bg-pink-500\/20 {
+    background-color: rgba(37, 99, 235, 0.1) !important;
+}
+body.light-mode .border-pink-500\/20 {
+    border-color: rgba(37, 99, 235, 0.15) !important;
+}
+body.light-mode .border-neon-pink,
+body.light-mode .border-l-neon-pink {
+    border-color: var(--neon-pink) !important;
+}body.light-mode .text-green-400 {
+    color: #16a34a !important;
+}
+
+/* Ensure non-gradient clay buttons have visible dark text in light mode */
+body.light-mode .clay-btn:not(.bg-gradient-to-r):not(.bg-blue-600):not(.bg-cyan-600):not(.bg-purple-600):not(.bg-yellow-500):not(.bg-teal-500) {
+    color: var(--text-primary) !important;
+}/* Gray border overrides to ensure borders look clean in light mode */
+body.light-mode .border-gray-800,
+body.light-mode .border-gray-700 {
+    border-color: var(--nav-border) !important;
+}
+
+body.light-mode .from-\[\#020617\] {
+    --tw-gradient-from: var(--bg-dark) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(240, 244, 248, 0)) !important;
+}
+
+body.light-mode .to-\[\#0f172a\] {
+    --tw-gradient-to: var(--bg-surface) !important;
+}
+
+body.light-mode .clay-card .from-\[\#020617\] {
+    --tw-gradient-from: var(--bg-surface) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(255, 255, 255, 0)) !important;
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Solutions | AceGlory Innovations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#020617]/90 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 flex items-center cursor-pointer">
+                    <img src="logo.png" alt="AceGlory Innovations" class="h-16 w-auto object-contain">
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-slate-300 hover:text-cyan-400 font-medium transition hover:-translate-y-0.5">Home</a>
+                    <a href="solutions.html" class="text-cyan-400 font-medium transition hover:-translate-y-0.5">Solutions</a>
+                    <a href="career.html" class="text-slate-300 hover:text-cyan-400 font-medium transition hover:-translate-y-0.5">Career</a>
+                    <a href="about.html" class="text-slate-300 hover:text-cyan-400 font-medium transition hover:-translate-y-0.5">About</a>
+                    
+                    <!-- Theme Toggle (Desktop) -->
+                    <button id="theme-toggle" onclick="toggleTheme()" class="text-slate-300 hover:text-yellow-400 focus:outline-none transition p-2 rounded-full hover:bg-white/5">
+                        <i class="fas fa-sun text-xl"></i>
+                    </button>
+
+                    <a href="index.html#contact" class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-6 py-2.5 rounded-full font-semibold hover:from-blue-500 hover:to-cyan-400 transition transform hover:scale-105">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <!-- Theme Toggle (Mobile) -->
+                    <button onclick="toggleTheme()" class="text-slate-300 hover:text-yellow-400 focus:outline-none">
+                        <i class="fas fa-sun text-xl mobile-theme-icon"></i>
+                    </button>
+                    
+                    <button id="mobile-menu-btn" class="text-white hover:text-cyan-400 focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0f172a] border-t border-gray-800 absolute w-full shadow-2xl transition-all duration-300 origin-top transform scale-y-0 opacity-0">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html" class="block px-3 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-400 rounded-lg">Home</a>
+                <a href="solutions.html" class="block px-3 py-3 text-base font-medium text-cyan-400 bg-white/5 rounded-lg">Solutions</a>
+                <a href="career.html" class="block px-3 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-400 rounded-lg">Career</a>
+                <a href="about.html" class="block px-3 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-400 rounded-lg">About</a>
+                <a href="index.html#contact" class="block px-3 py-3 text-base font-bold text-cyan-400 bg-white/5 rounded-lg border border-cyan-500/30">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="pt-32 pb-12 px-4 text-center">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Innovative <span class="text-cyan-400">Solutions</span></h1>
+        <p class="text-slate-400 max-w-xl mx-auto text-base">We provide end-to-end digital services designed to scale your business and enhance your brand presence.</p>
+    </header>
+
+    <!-- Services Grid -->
+    <div class="max-w-7xl mx-auto px-4 pb-24">
+        <div class="grid md:grid-cols-2 gap-8">
+            
+            <!-- Web Development -->
+            <div class="clay-card p-6 md:p-8 rounded-2xl flex gap-6 hover:border-cyan-400/50 transition duration-300 group">
+                <div class="text-3xl text-cyan-400 group-hover:scale-110 transition"><i class="fas fa-laptop-code"></i></div>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-2">Web Development</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">We build blazing fast, responsive, and SEO-friendly websites using modern frameworks like React, Next.js, and Tailwind CSS. From landing pages to complex web apps, we handle it all.</p>
+                    <ul class="text-xs text-slate-500 space-y-1">
+                        <li><i class="fas fa-check text-cyan-400 mr-2"></i> E-Commerce Stores</li>
+                        <li><i class="fas fa-check text-cyan-400 mr-2"></i> Corporate Websites</li>
+                        <li><i class="fas fa-check text-cyan-400 mr-2"></i> CMS Integration</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- App Development -->
+            <div class="clay-card p-6 md:p-8 rounded-2xl flex gap-6 hover:border-purple-400/50 transition duration-300 group">
+                <div class="text-3xl text-purple-400 group-hover:scale-110 transition"><i class="fas fa-mobile-alt"></i></div>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-2">Android & iOS Development</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">Native and cross-platform mobile applications that provide a seamless user experience. We use Flutter and React Native to deploy to both stores efficiently.</p>
+                    <ul class="text-xs text-slate-500 space-y-1">
+                        <li><i class="fas fa-check text-purple-400 mr-2"></i> User-Centric UI/UX</li>
+                        <li><i class="fas fa-check text-purple-400 mr-2"></i> High Performance</li>
+                        <li><i class="fas fa-check text-purple-400 mr-2"></i> Play Store & App Store Deployment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Digital Marketing -->
+            <div class="clay-card p-6 md:p-8 rounded-2xl flex gap-6 hover:border-pink-400/50 transition duration-300 group">
+                <div class="text-3xl text-pink-400 group-hover:scale-110 transition"><i class="fas fa-bullhorn"></i></div>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-2">Digital Marketing & SEO</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">Data-driven strategies to boost your online visibility. We help you reach your target audience through organic search and paid advertising.</p>
+                    <ul class="text-xs text-slate-500 space-y-1">
+                        <li><i class="fas fa-check text-pink-400 mr-2"></i> Search Engine Optimization</li>
+                        <li><i class="fas fa-check text-pink-400 mr-2"></i> Social Media Management</li>
+                        <li><i class="fas fa-check text-pink-400 mr-2"></i> Google Ads Campaigns</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Software Development -->
+            <div class="clay-card p-6 md:p-8 rounded-2xl flex gap-6 hover:border-green-400/50 transition duration-300 group">
+                <div class="text-3xl text-green-400 group-hover:scale-110 transition"><i class="fas fa-cogs"></i></div>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-2">Custom Software Development</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">Tailor-made software solutions to automate your business processes. We build robust ERPs, CRMs, and management tools.</p>
+                    <ul class="text-xs text-slate-500 space-y-1">
+                        <li><i class="fas fa-check text-green-400 mr-2"></i> Scalable Architecture</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i> Secure Data Handling</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i> Cloud Integration</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Branding -->
+            <div class="clay-card p-6 md:p-8 rounded-2xl flex gap-6 hover:border-yellow-400/50 transition duration-300 group">
+                <div class="text-3xl text-yellow-400 group-hover:scale-110 transition"><i class="fas fa-paint-brush"></i></div>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-2">Branding & Graphics</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">Visual storytelling that resonates with your audience. We create memorable logos and brand identities.</p>
+                    <ul class="text-xs text-slate-500 space-y-1">
+                        <li><i class="fas fa-check text-yellow-400 mr-2"></i> Logo Design</li>
+                        <li><i class="fas fa-check text-yellow-400 mr-2"></i> Brand Guidelines</li>
+                        <li><i class="fas fa-check text-yellow-400 mr-2"></i> Marketing Collaterals</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Digital Business Card -->
+            <div class="clay-card p-6 md:p-8 rounded-2xl flex gap-6 hover:border-teal-400/50 transition duration-300 group border-teal-500/20">
+                <div class="text-3xl text-teal-400 group-hover:scale-110 transition"><i class="fas fa-id-card"></i></div>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-2">Digital Business Card</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">The smart way to network. Share your contact details instantly using NFC technology or QR codes.</p>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="digital bussines carde.html" class="clay-btn inline-flex items-center gap-2 bg-teal-500 text-black font-bold px-4 py-1.5 rounded-full text-xs transition transform hover:scale-105 shadow-md">
+                            Try Now <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="demo-card.html" class="clay-btn inline-flex items-center gap-2 bg-white/5 border border-white/10 text-white px-4 py-1.5 rounded-full text-xs transition transform hover:scale-105">
+                            Demo Cards <i class="fas fa-images text-teal-400"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-[#0f172a] text-center text-slate-500 border-t border-white/5">
+        &copy; 2026 AceGlory Innovations. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle Script
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        if(btn && menu) {
+            btn.addEventListener('click', () => {
+                if (menu.classList.contains('hidden')) {
+                    menu.classList.remove('hidden');
+                    setTimeout(() => {
+                        menu.classList.remove('scale-y-0', 'opacity-0');
+                        menu.classList.add('scale-y-100', 'opacity-100');
+                    }, 10);
+                } else {
+                    menu.classList.remove('scale-y-100', 'opacity-100');
+                    menu.classList.add('scale-y-0', 'opacity-0');
+                    setTimeout(() => {
+                        menu.classList.add('hidden');
+                    }, 300);
+                }
+            });
+        }
+
+        // Theme Toggle Logic
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('light-mode');
+            const isLight = body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcons(isLight);
+        }
+
+        function updateThemeIcons(isLight) {
+            const btn = document.getElementById('theme-toggle');
+            const mobileIcon = document.querySelector('.mobile-theme-icon');
+            const iconHtml = isLight ? '<i class="fas fa-moon text-xl text-slate-700"></i>' : '<i class="fas fa-sun text-xl"></i>';
+            
+            if(btn) btn.innerHTML = iconHtml;
+            if(mobileIcon) {
+                mobileIcon.className = isLight ? "fas fa-moon text-xl text-slate-700" : "fas fa-sun text-xl text-white";
+            }
+        }
+
+        // Init Theme
+        if(localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+            updateThemeIcons(true);
+        }
+    </script>
+</body>
+</html>

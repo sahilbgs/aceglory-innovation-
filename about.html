@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | AceGlory Innovations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#020617]/90 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex-shrink-0 flex items-center cursor-pointer">
+                    <img src="logo.png" alt="AceGlory Innovations" class="h-16 w-auto object-contain">
+                </a>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-slate-300 hover:text-cyan-400 font-medium transition hover:-translate-y-0.5">Home</a>
+                    <a href="solutions.html" class="text-slate-300 hover:text-cyan-400 font-medium transition hover:-translate-y-0.5">Solutions</a>
+                    <a href="career.html" class="text-slate-300 hover:text-cyan-400 font-medium transition hover:-translate-y-0.5">Career</a>
+                    <a href="about.html" class="text-cyan-400 font-medium transition hover:-translate-y-0.5">About</a>
+                    
+                    <!-- Theme Toggle (Desktop) -->
+                    <button id="theme-toggle" onclick="toggleTheme()" class="text-slate-300 hover:text-yellow-400 focus:outline-none transition p-2 rounded-full hover:bg-white/5">
+                        <i class="fas fa-sun text-xl"></i>
+                    </button>
+
+                    <a href="index.html#contact" class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-6 py-2.5 rounded-full font-semibold hover:from-blue-500 hover:to-cyan-400 transition transform hover:scale-105">Get Started</a>
+                </div>
+                
+                <div class="md:hidden flex items-center gap-4">
+                    <!-- Theme Toggle (Mobile) -->
+                    <button onclick="toggleTheme()" class="text-slate-300 hover:text-yellow-400 focus:outline-none">
+                        <i class="fas fa-sun text-xl mobile-theme-icon"></i>
+                    </button>
+                    
+                    <button id="mobile-menu-btn" class="text-white hover:text-cyan-400 focus:outline-none p-2"><i class="fas fa-bars text-2xl"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0f172a] border-t border-gray-800 absolute w-full shadow-2xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html" class="block px-3 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-400 rounded-lg">Home</a>
+                <a href="solutions.html" class="block px-3 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-400 rounded-lg">Solutions</a>
+                <a href="career.html" class="block px-3 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-400 rounded-lg">Career</a>
+                <a href="about.html" class="block px-3 py-3 text-base font-medium text-cyan-400 bg-white/5 rounded-lg">About</a>
+                <a href="index.html#contact" class="block px-3 py-3 text-base font-bold text-cyan-400 bg-white/5 rounded-lg border border-cyan-500/30">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto py-32 px-4">
+        <h1 class="text-4xl font-extrabold text-white mb-6">About <span class="text-cyan-400">AceGlory</span></h1>
+        
+        <div class="space-y-6 text-base text-slate-300">
+            <p>
+                AceGlory Innovations is a premier IT solution provider based in Palanpur, Gujarat. We started with a simple belief: small businesses deserve big digital power.
+            </p>
+            <p>
+                Our mission is to bridge the gap between creative design and functional technology. Whether it's a website, a mobile app, or a complete branding overhaul, we bring passion and precision to every project.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mt-12">
+            <div class="clay-card p-6 md:p-8 rounded-xl border border-white/10 hover:border-cyan-400/30 transition">
+                <h3 class="text-xl font-bold text-white mb-3">Our Vision</h3>
+                <p class="text-slate-400 text-sm">To be the most trusted digital growth partner for businesses across India, recognized for innovation and integrity.</p>
+            </div>
+            <div class="clay-card p-6 md:p-8 rounded-xl border border-white/10 hover:border-cyan-400/30 transition">
+                <h3 class="text-xl font-bold text-white mb-3">Our Values</h3>
+                <ul class="text-slate-400 text-sm list-disc ml-5 space-y-2">
+                    <li>Innovation in every step.</li>
+                    <li>Transparency with clients.</li>
+                    <li>Excellence in execution.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-8 bg-[#0f172a] text-center text-slate-500 mt-auto border-t border-white/5">
+        &copy; 2026 AceGlory Innovations.
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle Script
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        if(btn && menu) {
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        }
+
+        // Theme Toggle Logic
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('light-mode');
+            const isLight = body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcons(isLight);
+        }
+
+        function updateThemeIcons(isLight) {
+            const btn = document.getElementById('theme-toggle');
+            const mobileIcon = document.querySelector('.mobile-theme-icon');
+            const iconHtml = isLight ? '<i class="fas fa-moon text-xl text-slate-700"></i>' : '<i class="fas fa-sun text-xl"></i>';
+            
+            if(btn) btn.innerHTML = iconHtml;
+            if(mobileIcon) {
+                mobileIcon.className = isLight ? "fas fa-moon text-xl text-slate-700" : "fas fa-sun text-xl text-white";
+            }
+        }
+
+        // Init Theme
+        if(localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+            updateThemeIcons(true);
+        }
+    </script>
+
+</body>
+</html>

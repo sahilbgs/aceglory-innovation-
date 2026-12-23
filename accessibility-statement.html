@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Statement | AceGlory Innovations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+        body { font-family: 'Outfit', sans-serif; background-color: #020617; color: #cbd5e1; transition: background-color 0.3s, color 0.3s; }
+        h1, h2, h3 { color: #fff; }
+
+        /* Light Mode Styles */
+        body.light-mode { background-color: #f8fafc; color: #334155; }
+        body.light-mode nav { background-color: rgba(255, 255, 255, 0.9); border-bottom: 1px solid #e2e8f0; }
+        body.light-mode h1, body.light-mode h2, body.light-mode h3 { color: #0f172a !important; }
+        body.light-mode footer { background-color: #f1f5f9; color: #64748b; border-top-color: #e2e8f0; }
+        body.light-mode .text-white { color: #0f172a !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="w-full bg-[#020617] border-b border-white/10 p-4 sticky top-0 backdrop-blur-md z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html"><img src="logo.png" class="h-12 w-auto"></a>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="toggleTheme()" class="text-white hover:text-yellow-400 focus:outline-none p-2">
+                    <i id="theme-icon" class="fas fa-sun text-xl"></i>
+                </button>
+                <a href="index.html" class="text-white hover:text-cyan-400 font-medium">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto py-16 px-6">
+        <h1 class="text-4xl font-bold mb-8">Accessibility Statement</h1>
+        
+        <div class="space-y-8">
+            <section>
+                <h2 class="text-2xl font-semibold mb-4">General</h2>
+                <p>AceGlory Innovations strives to ensure that its services are accessible to people with disabilities. We have invested resources to help ensure that our website is easier to use and more accessible for people with disabilities, with the strong belief that website accessibility efforts assist all users.</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-semibold mb-4">Accessibility on this Website</h2>
+                <p>We make available the UserWay's Web Accessibility Widget is powered by a dedicated accessibility server. The software allows us to improve its compliance with the Web Content Accessibility Guidelines (WCAG 2.1).</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-semibold mb-4">Enabling the Accessibility Menu</h2>
+                <p>The accessibility menu can be enabled by clicking the accessibility menu icon that appears on the corner of the page. After triggering the accessibility menu, please wait a moment for the accessibility menu to load in its entirety.</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-semibold mb-4">Disclaimer</h2>
+                <p>AceGlory Innovations continues its efforts to constantly improve the accessibility of its site and services in the belief that it is our collective moral obligation to allow seamless, accessible and unhindered use also for those of us with disabilities.</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-semibold mb-4">Contact Us</h2>
+                <p>If you wish to report an accessibility issue, have any questions or need assistance, please contact AceGlory Innovations Customer Support as follows:</p>
+                <p class="mt-2">Email: <a href="mailto:acegloryinfotech@gmail.com" class="text-cyan-400 hover:underline">acegloryinfotech@gmail.com</a></p>
+                <p>Phone: +91 88498 96384</p>
+            </section>
+        </div>
+    </div>
+
+    <footer class="py-8 bg-[#0f172a] text-center text-slate-500 mt-12 border-t border-white/5">
+        &copy; 2026 AceGlory Innovations.
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('light-mode');
+            const isLight = body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcon(isLight);
+        }
+
+        function updateThemeIcon(isLight) {
+            const icon = document.getElementById('theme-icon');
+            if(icon) {
+                icon.className = isLight ? "fas fa-moon text-xl text-slate-700" : "fas fa-sun text-xl";
+            }
+        }
+
+        if(localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+            updateThemeIcon(true);
+        }
+    </script>
+
+</body>
+</html>

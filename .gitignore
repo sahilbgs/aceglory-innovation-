@@ -1,39 +1,14 @@
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+﻿# Secrets & credentials
+*-firebase-adminsdk-*.json
+.env
+.env.*
 
-# testing
-/coverage
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
 
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files
-.env*
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# runtime form submissions
-/data/submissions/
+# Python & editor cache
+__pycache__/
+*.pyc
+.qodo/

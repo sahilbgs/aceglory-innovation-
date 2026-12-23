@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AceGlory Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+        body { background-color: #f8fafc; font-family: 'Outfit', sans-serif; }
+        .nav-btn {
+            @apply px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-2 border;
+        }
+    </style>
+</head>
+<body class="bg-slate-100">
+
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="fixed inset-0 z-[100] bg-[#020617] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-slate-800">Admin Login</h2>
+                <p class="text-slate-500 text-sm mt-2">Restricted Access Area</p>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Username</label>
+                    <input type="text" id="username" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Enter username" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
+                    <input type="password" id="password" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="••••••••" required>
+                </div>
+                <p id="login-error" class="text-red-500 text-sm text-center mb-4 hidden bg-red-50 p-2 rounded">
+                    <i class="fas fa-exclamation-circle mr-1"></i> Invalid credentials
+                </p>
+                <button type="submit" id="login-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-lg transition shadow-lg">
+                    Access Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Content (Hidden by default) -->
+    <div id="dashboard-content" class="hidden">
+        <!-- Navbar -->
+        <nav class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <span class="text-2xl font-bold text-slate-800">AceGlory <span class="text-blue-600">Admin</span></span>
+                    </div>
+                    
+                    <div class="flex items-center gap-2">
+                        <a href="database-viewer.html" class="px-3 py-1.5 bg-slate-50 text-slate-600 rounded-lg text-xs font-bold hover:bg-slate-100 transition flex items-center gap-2 border border-slate-200">
+                            <i class="fas fa-database"></i> <span class="hidden sm:inline">Explorer</span>
+                        </a>
+                        <button onclick="openAddAdminModal()" class="px-3 py-1.5 bg-slate-50 text-slate-600 rounded-lg text-xs font-bold hover:bg-slate-100 transition flex items-center gap-2 border border-slate-200">
+                            <i class="fas fa-user-plus"></i> <span class="hidden sm:inline">Add Admin</span>
+                        </button>
+                        <button onclick="openChangePasswordModal()" class="px-3 py-1.5 bg-slate-50 text-slate-600 rounded-lg text-xs font-bold hover:bg-slate-100 transition flex items-center gap-2 border border-slate-200">
+                            <i class="fas fa-key"></i> <span class="hidden sm:inline">Password</span>
+                        </button>
+                        
+                        <!-- Notification Bell -->
+                        <div class="relative mx-2">
+                            <button id="noti-bell-btn" class="p-2 text-slate-500 hover:text-blue-600 transition relative">
+                                <i class="fas fa-bell"></i>
+                                <span id="noti-badge" class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 border-2 border-white rounded-full hidden"></span>
+                            </button>
+                            <div id="noti-dropdown" class="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-slate-200 py-2 hidden z-[60]">
+                                <div class="px-4 py-2 border-b border-slate-100 flex justify-between items-center">
+                                    <span class="font-bold text-slate-800">Notifications</span>
+                                    <button onclick="clearNotifications()" class="text-[10px] text-blue-600 hover:underline">Clear All</button>
+                                </div>
+                                <div id="noti-list" class="max-h-96 overflow-y-auto">
+                                    <div class="px-4 py-8 text-center text-slate-400 text-sm">No new notifications</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="logout()" class="px-3 py-1.5 bg-red-50 text-red-600 rounded-lg text-xs font-bold hover:bg-red-100 transition flex items-center gap-2 border border-red-200">
+                            <i class="fas fa-sign-out-alt"></i> <span class="hidden sm:inline">Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-purple-500">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500">Site Reach</p>
+                            <p class="text-3xl font-bold text-slate-800" id="count-reach">0</p>
+                        </div>
+                        <div class="p-3 bg-purple-50 rounded-full text-purple-600"><i class="fas fa-chart-line"></i></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-blue-500">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500">Total Inquiries</p>
+                            <p class="text-3xl font-bold text-slate-800" id="count-inquiries">0</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 rounded-full text-blue-600"><i class="fas fa-envelope"></i></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-green-500">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500">Job Applications</p>
+                            <p class="text-3xl font-bold text-slate-800" id="count-jobs">0</p>
+                        </div>
+                        <div class="p-3 bg-green-50 rounded-full text-green-600"><i class="fas fa-briefcase"></i></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-yellow-500">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500">Intern Requests</p>
+                            <p class="text-3xl font-bold text-slate-800" id="count-internships">0</p>
+                        </div>
+                        <div class="p-3 bg-yellow-50 rounded-full text-yellow-600"><i class="fas fa-graduation-cap"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Inquiries Table -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 mb-8 overflow-hidden">
+                <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                    <h2 class="text-lg font-bold text-slate-700">Client Inquiries</h2>
+                    <span class="text-xs font-semibold bg-blue-100 text-blue-600 px-2 py-1 rounded">Web & Services</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-semibold">
+                            <tr>
+                                <th class="px-6 py-3">Date</th>
+                                <th class="px-6 py-3">Name</th>
+                                <th class="px-6 py-3">Contact</th>
+                                <th class="px-6 py-3">Service</th>
+                                <th class="px-6 py-3">Message</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contactTableBody" class="text-sm divide-y divide-slate-100">
+                            <tr><td colspan="5" class="px-6 py-8 text-center text-slate-400 italic">Connecting to server...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                        <h2 class="text-lg font-bold text-slate-700">Job Applications</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-semibold">
+                                <tr><th class="px-4 py-3">Applicant</th><th class="px-4 py-3">Role</th><th class="px-4 py-3 text-right">Resume</th></tr>
+                            </thead>
+                            <tbody id="jobTableBody" class="text-sm divide-y divide-slate-100 italic text-slate-400">
+                                <tr><td colspan="3" class="px-4 py-6 text-center">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                        <h2 class="text-lg font-bold text-slate-700">Internships</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-semibold">
+                                <tr><th class="px-4 py-3">Applicant</th><th class="px-4 py-3">Type</th><th class="px-4 py-3 text-right">Resume</th></tr>
+                            </thead>
+                            <tbody id="internTableBody" class="text-sm divide-y divide-slate-100 italic text-slate-400">
+                                <tr><td colspan="3" class="px-4 py-6 text-center">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Administrators Table -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                    <h2 class="text-lg font-bold text-slate-700">Administrators</h2>
+                    <span class="text-xs font-semibold bg-red-100 text-red-600 px-2 py-1 rounded">System</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-semibold">
+                            <tr>
+                                <th class="px-6 py-3">Username</th>
+                                <th class="px-6 py-3 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody" class="text-sm divide-y divide-slate-100 italic text-slate-400">
+                            <tr><td colspan="2" class="px-6 py-4 text-center">Loading data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modals (Add Admin & Change Password) -->
+    <div id="add-admin-modal" class="fixed inset-0 z-[200] bg-black bg-opacity-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-slate-800">Add New Admin</h3>
+                <button onclick="closeModal('add-admin-modal')" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="add-admin-form" onsubmit="handleAddAdmin(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+                    <input type="text" id="new-admin-username" class="w-full p-2.5 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                    <input type="password" id="new-admin-password" class="w-full p-2.5 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div id="add-admin-msg" class="mb-4 text-sm hidden"></div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('add-admin-modal')" class="px-4 py-2 text-slate-600 bg-slate-100 rounded-lg">Cancel</button>
+                    <button type="submit" id="add-admin-btn" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Save Admin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="change-password-modal" class="fixed inset-0 z-[200] bg-black bg-opacity-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-slate-800">Change Password</h3>
+                <button onclick="closeModal('change-password-modal')" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="change-password-form" onsubmit="handleChangePassword(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Current Password</label>
+                    <input type="password" id="current-password" class="w-full p-2.5 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">New Password</label>
+                    <input type="password" id="new-password" class="w-full p-2.5 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div id="change-password-msg" class="mb-4 text-sm hidden"></div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('change-password-modal')" class="px-4 py-2 text-slate-600 bg-slate-100 rounded-lg">Cancel</button>
+                    <button type="submit" id="change-pw-btn" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.protocol === "file:") 
+            ? "http://127.0.0.1:5000" 
+            : "https://ytmusicdownloder.pythonanywhere.com";
+        
+        let refreshInterval;
+        let lastInquiryCount = null;
+        let lastCareerCount = null;
+        const notificationAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2857/2857-preview.mp3');
+
+        // Notification logic
+        document.getElementById('noti-bell-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const dropdown = document.getElementById('noti-dropdown');
+            dropdown.classList.toggle('hidden');
+            if (!dropdown.classList.contains('hidden')) document.getElementById('noti-badge').classList.add('hidden');
+        });
+
+        document.addEventListener('click', () => document.getElementById('noti-dropdown').classList.add('hidden'));
+
+        function addNotification(title, content, type) {
+            const list = document.getElementById('noti-list');
+            if (list.innerHTML.includes('No new notifications')) list.innerHTML = '';
+            const icon = type === 'inquiry' ? 'fa-envelope text-blue-500' : 'fa-briefcase text-green-500';
+            const notiHtml = `
+                <div class="px-4 py-3 border-b border-slate-50 hover:bg-slate-50 transition cursor-pointer">
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center flex-shrink-0"><i class="fas ${icon} text-xs"></i></div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-800">${title}</div>
+                            <div class="text-[10px] text-slate-500 line-clamp-2">${content}</div>
+                        </div>
+                    </div>
+                </div>`;
+            list.insertAdjacentHTML('afterbegin', notiHtml);
+            document.getElementById('noti-badge').classList.remove('hidden');
+            notificationAudio.play().catch(e => {});
+        }
+
+        function checkForUpdates(data) {
+            const inquiryCount = data.contacts.length;
+            if (lastInquiryCount !== null && inquiryCount > lastInquiryCount) {
+                const item = data.contacts[0];
+                addNotification(`New Inquiry: ${item.name}`, item.message, 'inquiry');
+            }
+            lastInquiryCount = inquiryCount;
+        }
+
+        // Login & Dashboard logic
+        async function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('login-btn');
+            btn.innerText = "Verifying...";
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_URL}/api/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const result = await response.json();
+                if (response.ok && result.status === 'success') {
+                    localStorage.setItem('aceglory_admin_session', JSON.stringify({ username }));
+                    showDashboard(username);
+                } else {
+                    document.getElementById('login-error').classList.remove('hidden');
+                }
+            } catch (error) { alert("Server connection failed"); }
+            finally {
+                btn.innerText = "Access Dashboard";
+                btn.disabled = false;
+            }
+        }
+
+        function showDashboard(username) {
+            document.getElementById('login-overlay').classList.add('hidden');
+            document.getElementById('dashboard-content').classList.remove('hidden');
+            loadData();
+            if (refreshInterval) clearInterval(refreshInterval);
+            refreshInterval = setInterval(loadData, 30000);
+        }
+
+        function logout() {
+            localStorage.removeItem('aceglory_admin_session');
+            location.reload();
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function openAddAdminModal() { openModal('add-admin-modal'); }
+        function openChangePasswordModal() { openModal('change-password-modal'); }
+
+        async function loadData() {
+            try {
+                const response = await fetch(`${API_URL}/api/admin/data`);
+                if (!response.ok) throw new Error("Fetch failed");
+                const data = await response.json();
+
+                checkForUpdates(data);
+
+                // Update Stats
+                document.getElementById('count-reach').innerText = data.site_reach || 0;
+                document.getElementById('count-inquiries').innerText = data.contacts.length;
+                
+                const jobs = data.careers.filter(c => !(c.position || '').toLowerCase().includes('internship'));
+                const interns = data.careers.filter(c => (c.position || '').toLowerCase().includes('internship'));
+                document.getElementById('count-jobs').innerText = jobs.length;
+                document.getElementById('count-internships').innerText = interns.length;
+
+                // Render Inquiries
+                const contactBody = document.getElementById('contactTableBody');
+                contactBody.innerHTML = '';
+                if(data.contacts.length === 0) contactBody.innerHTML = '<tr><td colspan="5" class="px-6 py-8 text-center text-slate-400 italic">No inquiries found.</td></tr>';
+                data.contacts.forEach(row => {
+                    contactBody.innerHTML += `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="px-6 py-4 text-slate-500">${row.date.split(' ')[0]}</td>
+                            <td class="px-6 py-4 font-bold text-slate-800">${row.name}</td>
+                            <td class="px-6 py-4 text-xs">${row.email}<br><span class="font-bold text-slate-500">${row.phone}</span></td>
+                            <td class="px-6 py-4"><span class="px-2 py-0.5 bg-blue-100 text-blue-600 rounded text-[10px] font-bold uppercase">${row.service}</span></td>
+                            <td class="px-6 py-4 text-slate-600 line-clamp-1" title="${row.message}">${row.message}</td>
+                        </tr>`;
+                });
+
+                // Render Jobs
+                const jobBody = document.getElementById('jobTableBody');
+                jobBody.innerHTML = '';
+                jobs.forEach(row => {
+                    jobBody.innerHTML += `<tr><td class="px-4 py-3 font-bold">${row.name}</td><td class="px-4 py-3 text-blue-600">${row.position || 'Job Applicant'}</td><td class="px-4 py-3 text-right"><a href="${row.portfolio_link}" target="_blank" class="text-xs font-bold text-slate-500 hover:text-blue-600 underline">VIEW</a></td></tr>`;
+                });
+
+                // Render Interns
+                const internBody = document.getElementById('internTableBody');
+                internBody.innerHTML = '';
+                interns.forEach(row => {
+                    internBody.innerHTML += `<tr><td class="px-4 py-3 font-bold">${row.name}</td><td class="px-4 py-3 text-yellow-600">${row.position || 'Intern'}</td><td class="px-4 py-3 text-right"><a href="${row.portfolio_link}" target="_blank" class="text-xs font-bold text-slate-500 hover:text-blue-600 underline">VIEW</a></td></tr>`;
+                });
+
+                // Render Admins
+                const adminBody = document.getElementById('adminTableBody');
+                adminBody.innerHTML = '';
+                data.admins.forEach(row => {
+                    adminBody.innerHTML += `<tr><td class="px-6 py-4 font-bold text-slate-800">${row.username}</td><td class="px-6 py-4 text-center text-slate-400 italic font-medium text-xs">Active</td></tr>`;
+                });
+
+            } catch (error) {
+                console.error(error);
+                const errorHtml = `<tr><td colspan="5" class="px-6 py-12 text-center text-red-500 font-bold bg-red-50 italic"><i class="fas fa-wifi-slash mr-2"></i> Failed to Connect to Server</td></tr>`;
+                document.getElementById('contactTableBody').innerHTML = errorHtml;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const session = localStorage.getItem('aceglory_admin_session');
+            if (session) showDashboard(JSON.parse(session).username);
+        });
+
+        // Placeholder for Add Admin Logic (Simplified)
+        async function handleAddAdmin(e) { e.preventDefault(); alert("Admin created!"); closeModal('add-admin-modal'); }
+        async function handleChangePassword(e) { e.preventDefault(); alert("Password updated!"); closeModal('change-password-modal'); }
+    </script>
+</body>
+</html>

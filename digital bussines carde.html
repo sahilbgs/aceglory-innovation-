@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Business Card | AceGlory Innovations</title>
+    <meta name="description" content="Premium NFC-enabled digital business cards. Share your professional identity with a single tap.">
+    <link rel="icon" href="aceGloryInnovations-logo-2.png" type="image/png">
+
+    <!-- Scripts & Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#020617',
+                            surface: '#0f172a',
+                            accent: '#00f3ff',
+                            secondary: '#bc13fe',
+                            gold: '#FFD700'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        glow: {
+                            '0%, 100%': { opacity: '0.5' },
+                            '50%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .tab-active {
+            background: var(--text-primary);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 20px rgba(0, 243, 255, 0.3);
+        }
+
+        body.light-mode .tab-active {
+            box-shadow: 0 4px 20px rgba(2, 132, 199, 0.15);
+        }
+
+        .nfc-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+        }
+
+        .nfc-card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Custom UI for Phone Mockup */
+        .phone-container {
+            width: 320px;
+            height: 650px;
+            background: #000;
+            border: 8px solid #1e293b;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.4s ease;
+        }
+
+        body.light-mode .phone-container {
+            border-color: #cbd5e1;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 25px;
+            background: #1e293b;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 20;
+            transition: background-color 0.4s ease;
+        }
+
+        body.light-mode .phone-notch {
+            background: #cbd5e1;
+        }
+
+        .profile-content {
+            height: 100%;
+            overflow-y: auto;
+            background: #fff;
+            color: #1e293b;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-brand-accent selection:text-brand-dark">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass-panel border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="logo.png" alt="AceGlory" class="h-12 w-auto">
+                    <span class="font-bold text-xl tracking-tight hidden sm:block">AceGlory</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-slate-300 hover:text-white transition font-medium">Home</a>
+                    <a href="showcase.html" class="text-slate-300 hover:text-white transition font-medium">Showcase</a>
+                    <a href="solutions.html" class="text-slate-300 hover:text-white transition font-medium">Solutions</a>
+                    <div class="h-5 w-[1px] bg-white/10 mx-2"></div>
+                    <a href="index.html#contact" class="bg-white text-brand-dark px-6 py-2 rounded-full font-bold text-sm hover:bg-brand-accent transition shadow-lg">
+                        Get Your Card
+                    </a>
+                </div>
+
+                <button id="mobile-toggle" class="md:hidden text-white p-2">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-nav" class="fixed inset-0 z-[60] bg-brand-dark transition-all duration-300 origin-top transform scale-y-0 opacity-0 pointer-events-none">
+        <div class="flex flex-col h-full p-12">
+            <div class="flex justify-between items-center mb-16">
+                <img src="logo.png" alt="AceGlory" class="h-12 w-auto">
+                <button onclick="toggleMobile()"><i data-lucide="x" class="text-white w-8 h-8"></i></button>
+            </div>
+            <div class="space-y-8">
+                <a href="index.html" class="block text-4xl font-bold text-white">Home</a>
+                <a href="showcase.html" class="block text-4xl font-bold text-white">Showcase</a>
+                <a href="solutions.html" class="block text-4xl font-bold text-white">Solutions</a>
+                <a href="index.html#contact" class="block text-4xl font-bold text-brand-accent">Get Started</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="pt-24">
+        <!-- Hero Section -->
+        <section class="py-20 px-6">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-brand-accent text-[10px] font-bold uppercase tracking-widest mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
+                        The Future of Networking
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-[1.1]">
+                        Tap into the <br/>
+                        <span class="gradient-text">Next Generation.</span>
+                    </h1>
+                    <p class="text-base text-slate-400 mb-10 leading-relaxed max-w-xl">
+                        Elite NFC-enabled business cards that connect your entire digital world with one simple tap. No apps, no friction, just pure innovation.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="document.getElementById('interactive-demo').scrollIntoView()" class="clay-btn px-6 py-3 font-bold text-base shadow-xl">
+                            Try Interactive Demo
+                        </button>
+                        <a href="demo-card.html" class="clay-btn px-6 py-3 font-bold text-base flex items-center justify-center">
+                            Explore Gallery
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative reveal delay-100 flex justify-center">
+                    <div class="absolute -inset-10 bg-brand-accent/20 blur-[120px] rounded-full animate-glow"></div>
+                    <div class="nfc-card relative">
+                        <img src="premium_nfc_business_card_1776925311653.png" alt="AceGlory NFC Card" class="w-full max-w-md rounded-[2.5rem] shadow-2xl border border-white/10">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Demo Section -->
+        <section id="interactive-demo" class="py-24 bg-brand-surface/30 border-y border-white/5 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl md:text-5xl font-black mb-4">Interactive Experience</h2>
+                    <p class="text-slate-400">See exactly how your digital identity comes to life.</p>
+                </div>
+
+                <!-- Tabs Container -->
+                <div class="flex justify-center mb-12 reveal">
+                    <div class="glass-panel p-2 rounded-2xl flex gap-2">
+                        <button onclick="switchTab('experience')" id="tab-experience" class="px-6 py-3 rounded-xl font-bold transition-all tab-active">Experience</button>
+                        <button onclick="switchTab('profile')" id="tab-profile" class="px-6 py-3 rounded-xl font-bold transition-all text-slate-400">Live Profile</button>
+                        <button onclick="switchTab('gallery')" id="tab-gallery" class="px-6 py-3 rounded-xl font-bold transition-all text-slate-400">Card Gallery</button>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div id="demo-content" class="min-h-[600px] flex justify-center items-center">
+                    <!-- Default: Experience -->
+                    <div id="content-experience" class="w-full grid lg:grid-cols-2 gap-12 items-center">
+                        <div class="space-y-8">
+                            <div class="p-6 rounded-3xl bg-white/5 border border-white/5 hover:border-brand-accent/30 transition duration-500 group">
+                                <div class="w-12 h-12 bg-brand-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-black transition-colors">
+                                    <i data-lucide="zap" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">Instant Transfer</h3>
+                                <p class="text-slate-400">Contact information, social links, and portfolios are shared instantly via NFC. No app installation needed for either party.</p>
+                            </div>
+                            <div class="p-6 rounded-3xl bg-white/5 border border-white/5 hover:border-brand-secondary/30 transition duration-500 group">
+                                <div class="w-12 h-12 bg-brand-secondary/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-secondary group-hover:text-black transition-colors">
+                                    <i data-lucide="shield" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">Privacy First</h3>
+                                <p class="text-slate-400">You control what you share. Update your profile anytime through our secure dashboard without changing your physical card.</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-center relative">
+                            <div class="absolute inset-0 bg-brand-secondary/10 blur-[80px] rounded-full animate-glow"></div>
+                            <div class="phone-container animate-float">
+                                <div class="phone-notch"></div>
+                                <div class="profile-content no-scrollbar">
+                                    <div class="h-32 bg-brand-dark"></div>
+                                    <div class="px-6 pb-8 -mt-16">
+                                        <div class="w-24 h-24 rounded-full border-4 border-white overflow-hidden bg-white mb-4">
+                                            <img src="https://i.pravatar.cc/150?u=ace" class="w-full h-full object-cover">
+                                        </div>
+                                        <h3 class="text-xl font-bold">Julian Rivera</h3>
+                                        <p class="text-slate-500 text-sm font-bold mb-6">Senior Design Architect</p>
+                                        <div class="space-y-3">
+                                            <div class="p-4 bg-slate-50 rounded-2xl flex items-center gap-4">
+                                                <i class="fab fa-linkedin text-blue-600"></i>
+                                                <span class="text-sm font-bold">LinkedIn Profile</span>
+                                            </div>
+                                            <div class="p-4 bg-slate-50 rounded-2xl flex items-center gap-4">
+                                                <i class="fas fa-globe text-brand-accent"></i>
+                                                <span class="text-sm font-bold">Portfolio Website</span>
+                                            </div>
+                                            <button class="w-full py-4 bg-brand-dark text-white rounded-2xl font-black text-sm mt-4">SAVE CONTACT</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="bg-brand-dark border-t border-white/5 py-12 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <img src="logo.png" alt="AceGlory" class="h-16 mx-auto mb-8 opacity-50 grayscale hover:grayscale-0 transition duration-500">
+            <p class="text-slate-600 text-sm">&copy; 2026 AceGlory Innovations. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- Tab Switching Logic ---
+        function switchTab(tab) {
+            const content = document.getElementById('demo-content');
+            
+            // Update Buttons
+            document.querySelectorAll('[id^="tab-"]').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById('tab-' + tab);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-400');
+
+            // Fade Out
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(10px)';
+            content.style.transition = 'all 0.3s ease';
+
+            setTimeout(() => {
+                if (tab === 'experience') content.innerHTML = renderExperience();
+                else if (tab === 'profile') content.innerHTML = renderProfile();
+                else if (tab === 'gallery') content.innerHTML = renderGallery();
+                
+                lucide.createIcons();
+                
+                // Fade In
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        function renderExperience() {
+            return `
+                <div class="w-full grid lg:grid-cols-2 gap-12 items-center animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <div class="space-y-8">
+                        <div class="p-6 rounded-3xl bg-white/5 border border-white/5 hover:border-brand-accent/30 transition duration-500 group">
+                            <div class="w-12 h-12 bg-brand-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-black transition-colors">
+                                <i data-lucide="zap" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Instant Transfer</h3>
+                            <p class="text-slate-400">Contact information, social links, and portfolios are shared instantly via NFC. No app installation needed for either party.</p>
+                        </div>
+                        <div class="p-6 rounded-3xl bg-white/5 border border-white/5 hover:border-brand-secondary/30 transition duration-500 group">
+                            <div class="w-12 h-12 bg-brand-secondary/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-secondary group-hover:text-black transition-colors">
+                                <i data-lucide="shield" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Privacy First</h3>
+                            <p class="text-slate-400">You control what you share. Update your profile anytime through our secure dashboard without changing your physical card.</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-center relative">
+                        <div class="absolute inset-0 bg-brand-secondary/10 blur-[80px] rounded-full animate-glow"></div>
+                        <div class="phone-container animate-float">
+                            <div class="phone-notch"></div>
+                            <div class="profile-content no-scrollbar">
+                                <div class="h-32 bg-brand-dark"></div>
+                                <div class="px-6 pb-8 -mt-16">
+                                    <div class="w-24 h-24 rounded-full border-4 border-white overflow-hidden bg-white mb-4">
+                                        <img src="https://i.pravatar.cc/150?u=ace" class="w-full h-full object-cover">
+                                    </div>
+                                    <h3 class="text-xl font-bold">Julian Rivera</h3>
+                                    <p class="text-slate-500 text-sm font-bold mb-6">Senior Design Architect</p>
+                                    <div class="space-y-3">
+                                        <div class="p-4 bg-slate-50 rounded-2xl flex items-center gap-4">
+                                            <i class="fab fa-linkedin text-blue-600"></i>
+                                            <span class="text-sm font-bold">LinkedIn Profile</span>
+                                        </div>
+                                        <div class="p-4 bg-slate-50 rounded-2xl flex items-center gap-4">
+                                            <i class="fas fa-globe text-brand-accent"></i>
+                                            <span class="text-sm font-bold">Portfolio Website</span>
+                                        </div>
+                                        <button class="w-full py-4 bg-brand-dark text-white rounded-2xl font-black text-sm mt-4">SAVE CONTACT</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function renderProfile() {
+            return `
+                <div class="w-full flex flex-col items-center animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <div class="max-w-2xl text-center mb-12">
+                        <h3 class="text-3xl font-bold mb-4">Digital Cockpit</h3>
+                        <p class="text-slate-400">Preview the interface your clients will interact with. Fully responsive and conversion-optimized.</p>
+                    </div>
+                    <div class="relative w-full flex justify-center">
+                         <img src="digital_profile_phone_mockup_1776925331130.png" alt="Profile Preview" class="max-w-2xl w-full rounded-3xl shadow-2xl border border-white/5">
+                    </div>
+                </div>`;
+        }
+
+        function renderGallery() {
+            const images = [
+                'https://images.unsplash.com/photo-1611095973763-414019e72400?q=80&w=1000',
+                'https://images.unsplash.com/photo-1582139329536-e7284fece509?q=80&w=1000',
+                'https://images.unsplash.com/photo-1614036417651-efe5912149ad?q=80&w=1000',
+                'https://images.unsplash.com/photo-1596462502278-27bfad450526?q=80&w=1000'
+            ];
+            return `
+                <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    ${images.map(img => `
+                        <div class="group relative aspect-[3/4] rounded-3xl overflow-hidden border border-white/10 hover:border-brand-accent transition duration-500">
+                            <img src="${img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent opacity-60"></div>
+                            <div class="absolute bottom-0 left-0 p-6">
+                                <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Premium Series</span>
+                                <h4 class="text-lg font-bold">Midnight Stealth</h4>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>`;
+        }
+
+        // --- Reveal Animation ---
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- Mobile Menu ---
+        function toggleMobile() {
+            const nav = document.getElementById('mobile-nav');
+            if (nav.classList.contains('pointer-events-none')) {
+                nav.classList.remove('pointer-events-none', 'scale-y-0', 'opacity-0');
+                nav.classList.add('scale-y-100', 'opacity-100');
+            } else {
+                nav.classList.remove('scale-y-100', 'opacity-100');
+                nav.classList.add('pointer-events-none', 'scale-y-0', 'opacity-0');
+            }
+        }
+        document.getElementById('mobile-toggle').addEventListener('click', toggleMobile);
+
+    </script>
+</body>
+
+</html>

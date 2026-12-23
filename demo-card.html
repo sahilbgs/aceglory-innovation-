@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gallery | AceGlory Innovations</title>
+
+    <!-- SEO & Meta Tags -->
+    <meta name="description"
+        content="Explore our collection of premium digital business card templates. Interactive showcase of mobile-first identities.">
+    <link rel="icon" href="aceGloryInnovations-logo-2.png" type="image/png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            blue: '#00f3ff',
+                            purple: '#bc13fe',
+                            pink: '#ff0099',
+                            gold: '#FFD700'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="selection:bg-neon-blue selection:text-black">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#020617]/80 backdrop-blur-xl border-b border-white/5 transition-all duration-300"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.location.href='index.html'">
+                    <img src="logo.png" alt="AceGlory Innovations" class="h-16 w-auto object-contain">
+                </div>
+
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-slate-300 hover:text-neon-blue font-medium transition">Home</a>
+                    <a href="index.html#services"
+                        class="text-slate-300 hover:text-neon-blue font-medium transition">Solutions</a>
+                    <a href="showcase.html"
+                        class="text-slate-300 hover:text-neon-blue font-medium transition">Showcase</a>
+                    <a href="digital bussines carde.html"
+                        class="text-slate-300 hover:text-neon-purple font-medium transition">Try Now</a>
+                    <a href="about.html" class="text-slate-300 hover:text-neon-blue font-medium transition">About</a>
+                    <a href="career.html" class="text-slate-300 hover:text-neon-blue font-medium transition">Career</a>
+
+                    <button id="theme-toggle" onclick="toggleTheme()"
+                        class="text-slate-300 hover:text-yellow-400 p-2 transition">
+                        <i class="fas fa-sun text-xl"></i>
+                    </button>
+
+                    <a href="index.html#contact"
+                        class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-6 py-2.5 rounded-full font-semibold hover:scale-105 transition shadow-lg">
+                        Get Started
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center space-x-4">
+                    <button onclick="toggleTheme()" class="text-white p-2"><i class="fas fa-sun text-xl"></i></button>
+                    <button id="mobile-menu-btn" class="text-white p-2"><i class="fas fa-bars text-2xl"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0f172a] border-t border-gray-800 absolute w-full shadow-2xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html" class="block px-3 py-3 text-slate-300 hover:text-neon-blue">Home</a>
+                <a href="showcase.html" class="block px-3 py-3 text-slate-300 hover:text-neon-blue">Showcase</a>
+                <a href="digital bussines carde.html"
+                    class="block px-3 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-neon-purple rounded-lg">Try Now</a>
+                <a href="about.html" class="block px-3 py-3 text-slate-300 hover:text-neon-blue">About</a>
+                <a href="career.html" class="block px-3 py-3 text-slate-300 hover:text-neon-blue">Career</a>
+                <a href="index.html#contact" class="block px-3 py-3 text-neon-blue font-bold">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg pt-40 pb-20 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6">
+                Template <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-purple animate-gradient">Gallery</span>
+            </h1>
+            <p class="text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                Browse our curated collection of digital business cards, interactive profiles, and site templates built with next-gen UX.
+            </p>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="py-20 bg-[#020617] relative z-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Card 1 -->
+                <div class="clay-card overflow-hidden group">
+                    <div class="card-preview">
+                        <iframe src="https://aceglory.carrd.co/" class="thumb-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Portfolio</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Hub</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Aceglory Connect</h3>
+                        <p class="text-sm text-slate-400 mb-6 line-clamp-2">A unified digital profile. Minimalist Carrd integration perfect for linking social media, projects, and bio in one place.</p>
+                        <button onclick="openPreview('https://aceglory.carrd.co/')"
+                            class="clay-btn w-full py-3.5 text-white font-bold flex items-center justify-center gap-2">
+                            Launch Demo <i class="fas fa-external-link-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="clay-card overflow-hidden group">
+                    <div class="card-preview">
+                        <iframe src="https://sahil.aceglory.in/" class="thumb-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Developer</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Engineer</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Sahil Thakor</h3>
+                        <p class="text-sm text-slate-400 mb-6 line-clamp-2">Personal portfolio showcasing engineering projects, Python development, and web applications.</p>
+                        <button onclick="openPreview('https://sahil.aceglory.in/')"
+                            class="clay-btn w-full py-3.5 text-white font-bold flex items-center justify-center gap-2">
+                            Launch Demo <i class="fas fa-external-link-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="clay-card overflow-hidden group">
+                    <div class="card-preview">
+                        <iframe src="index.html" class="thumb-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Main Site</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Portal</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Main Landing Page</h3>
+                        <p class="text-sm text-slate-400 mb-6 line-clamp-2">The high-conversion entry point for AceGlory Innovations, featuring 3D visuals and immersive UX.</p>
+                        <button onclick="openPreview('index.html')"
+                            class="clay-btn w-full py-3.5 text-white font-bold flex items-center justify-center gap-2">
+                            Launch Demo <i class="fas fa-external-link-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="clay-card overflow-hidden group">
+                    <div class="card-preview">
+                        <iframe src="https://brainoscopy.aceglory.in" class="thumb-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Creative</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Dark Mode</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Brainoscopy</h3>
+                        <p class="text-sm text-slate-400 mb-6 line-clamp-2">Premium glassmorphism design for agencies and creators. Features portfolio grid and quick contacts.</p>
+                        <button onclick="openPreview('https://brainoscopy.aceglory.in')"
+                            class="clay-btn w-full py-3.5 text-white font-bold flex items-center justify-center gap-2">
+                            Launch Demo <i class="fas fa-external-link-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="clay-card overflow-hidden group">
+                    <div class="card-preview">
+                        <iframe src="solutions.html" class="thumb-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Site Page</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Services</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Solutions Hub</h3>
+                        <p class="text-sm text-slate-400 mb-6 line-clamp-2">Detailed breakdown of our digital services, from web development to NFC-enabled marketing solutions.</p>
+                        <button onclick="openPreview('solutions.html')"
+                            class="clay-btn w-full py-3.5 text-white font-bold flex items-center justify-center gap-2">
+                            Launch Demo <i class="fas fa-external-link-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="clay-card overflow-hidden group">
+                    <div class="card-preview">
+                        <iframe src="https://guruprint.aceglory.in" class="thumb-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Hospitality</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Warm</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Guru Print</h3>
+                        <p class="text-sm text-slate-400 mb-6 line-clamp-2">Artisan aesthetic with textured backgrounds. Perfect for cafes, bakeries, and handmade goods.</p>
+                        <button onclick="openPreview('https://guruprint.aceglory.in')"
+                            class="clay-btn w-full py-3.5 text-white font-bold flex items-center justify-center gap-2">
+                            Launch Demo <i class="fas fa-external-link-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="clay-card overflow-hidden group">
+                    <div class="card-preview">
+                        <iframe src="career.html" class="thumb-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Site Page</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Hiring</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Career Portal</h3>
+                        <p class="text-sm text-slate-400 mb-6 line-clamp-2">Join our team of innovators. Explore open positions and apply to be part of the future of digital identity.</p>
+                        <button onclick="openPreview('career.html')"
+                            class="clay-btn w-full py-3.5 text-white font-bold flex items-center justify-center gap-2">
+                            Launch Demo <i class="fas fa-external-link-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="clay-card overflow-hidden group">
+                    <div class="card-preview">
+                        <iframe src="https://maaglass.aceglory.in" class="thumb-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Tech</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Minimal</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Maa Glass</h3>
+                        <p class="text-sm text-slate-400 mb-6 line-clamp-2">High-contrast monochrome with neon accents. Ideal for modern coffee bars and tech startups.</p>
+                        <button onclick="openPreview('https://maaglass.aceglory.in')"
+                            class="clay-btn w-full py-3.5 text-white font-bold flex items-center justify-center gap-2">
+                            Launch Demo <i class="fas fa-external-link-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="clay-card overflow-hidden group">
+                    <div class="card-preview">
+                        <iframe src="about.html" class="thumb-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Site Page</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Company</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">About AceGlory</h3>
+                        <p class="text-sm text-slate-400 mb-6 line-clamp-2">Learn about our mission, vision, and the technology that drives digital innovation for businesses worldwide.</p>
+                        <button onclick="openPreview('about.html')"
+                            class="clay-btn w-full py-3.5 text-white font-bold flex items-center justify-center gap-2">
+                            Launch Demo <i class="fas fa-external-link-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="clay-card overflow-hidden group">
+                    <div class="card-preview">
+                        <iframe src="https://pzc.aceglory.in" class="thumb-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Playful</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Colorful</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">PZC</h3>
+                        <p class="text-sm text-slate-400 mb-6 line-clamp-2">Bright, rounded, and friendly. Designed for dessert shops, kids' brands, and creative portfolios.</p>
+                        <button onclick="openPreview('https://pzc.aceglory.in')"
+                            class="clay-btn w-full py-3.5 text-white font-bold flex items-center justify-center gap-2">
+                            Launch Demo <i class="fas fa-external-link-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="clay-card overflow-hidden group">
+                    <div class="card-preview">
+                        <iframe src="https://radhekrishnakids.aceglory.in/" class="thumb-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Business</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Clean</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Radhe Krishna Kids</h3>
+                        <p class="text-sm text-slate-400 mb-6 line-clamp-2">Professional layout focusing on credentials, LinkedIn, and vCard downloads. Best for consultants.</p>
+                        <button onclick="openPreview('https://radhekrishnakids.aceglory.in')"
+                            class="clay-btn w-full py-3.5 text-white font-bold flex items-center justify-center gap-2">
+                            Launch Demo <i class="fas fa-external-link-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="clay-card overflow-hidden group">
+                    <div class="card-preview">
+                        <iframe src="https://rajkumar.aceglory.in" class="thumb-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Fitness</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold rounded-full text-slate-400">Bold</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Rajkumar</h3>
+                        <p class="text-sm text-slate-400 mb-6 line-clamp-2">High energy design with bold typography and direct booking actions. For gyms and personal trainers.</p>
+                        <button onclick="openPreview('https://rajkumar.aceglory.in')"
+                            class="clay-btn w-full py-3.5 text-white font-bold flex items-center justify-center gap-2">
+                            Launch Demo <i class="fas fa-external-link-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#020617] text-white py-12 border-t border-white/5 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="mb-6 flex justify-center items-center gap-2">
+                <img src="logo.png" alt="AceGlory Logo" class="h-24 w-auto object-contain">
+            </div>
+            <div class="flex justify-center space-x-8 mb-8 text-slate-400">
+                <a href="index.html" class="hover:text-neon-blue transition">Home</a>
+                <a href="about.html" class="hover:text-neon-blue transition">About</a>
+                <a href="index.html#services" class="hover:text-neon-blue transition">Services</a>
+                <a href="index.html#contact" class="hover:text-neon-blue transition">Contact</a>
+            </div>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#"
+                    class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-white transition">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="#"
+                    class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-white transition">
+                    <i class="fab fa-linkedin-in text-xl"></i>
+                </a>
+            </div>
+            <p class="text-slate-600 text-sm">&copy; 2026 AceGlory Innovations. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Preview Modal -->
+    <div class="modal-overlay" id="previewModal">
+        <button class="close-modal" onclick="closePreview()"><i class="fas fa-times text-xl"></i></button>
+        <div class="phone-mockup">
+            <div class="phone-notch"></div>
+            <iframe id="previewFrame"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Theme Logic
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcons(isLight);
+        }
+
+        function updateThemeIcons(isLight) {
+            const btn = document.getElementById('theme-toggle');
+            if (btn) btn.innerHTML = isLight ? '<i class="fas fa-moon text-xl text-slate-700"></i>' : '<i class="fas fa-sun text-xl"></i>';
+        }
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+            updateThemeIcons(true);
+        }
+
+        // Mobile Menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        if (btn && menu) {
+            btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+        }
+
+        // Preview Logic
+        const modal = document.getElementById('previewModal');
+        const iframe = document.getElementById('previewFrame');
+
+        function openPreview(url) {
+            iframe.src = url;
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePreview() {
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                iframe.src = '';
+            }, 300);
+            document.body.style.overflow = 'auto';
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closePreview();
+        });
+    </script>
+</body>
+
+</html>

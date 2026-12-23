@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers & Internships | AceGlory Innovations</title>
+
+    <!-- SEO Meta -->
+    <meta name="description"
+        content="Join the AceGlory Innovations team. We are hiring for Sales, Web Development, and Design roles. Apply now for jobs and internships.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            blue: '#00f3ff',
+                            purple: '#bc13fe',
+                            pink: '#ff0099',
+                            gold: '#FFD700'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="relative min-h-screen">
+
+    <!-- Immediate theme check to prevent flash -->
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+        }
+    </script>
+
+    <!-- Background Decor -->
+    <div class="absolute bg-glow top-0 left-0 w-96 h-96 bg-blue-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute bg-glow bottom-0 right-0 w-96 h-96 bg-purple-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#020617]/80 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex-shrink-0 flex items-center cursor-pointer">
+                    <img src="logo.png" alt="AceGlory Innovations" class="h-16 w-auto object-contain">
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html"
+                        class="text-slate-300 hover:text-neon-blue font-medium transition hover:-translate-y-0.5">Home</a>
+                    <a href="index.html#services"
+                        class="text-slate-300 hover:text-neon-blue font-medium transition hover:-translate-y-0.5">Solutions</a>
+                    <a href="career.html"
+                        class="text-neon-blue font-medium transition hover:-translate-y-0.5 border-b-2 border-current pb-1">Career</a>
+                    <a href="about.html"
+                        class="text-slate-300 hover:text-neon-blue font-medium transition hover:-translate-y-0.5">About</a>
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" onclick="toggleTheme()"
+                        class="text-slate-300 hover:text-yellow-400 focus:outline-none transition p-2 rounded-full hover:bg-white/5 border border-transparent">
+                        <i class="fas fa-sun text-xl"></i>
+                    </button>
+
+                    <a href="index.html#contact"
+                        class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-6 py-2.5 rounded-full font-semibold hover:from-blue-500 hover:to-cyan-400 transition transform hover:scale-105 shadow-[0_0_15px_rgba(6,182,212,0.3)]">Get
+                        Started</a>
+                </div>
+
+                <!-- Mobile Nav Button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button onclick="toggleTheme()" class="text-slate-300 hover:text-yellow-400 focus:outline-none">
+                        <i class="fas fa-sun text-xl mobile-theme-icon"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-white hover:text-neon-blue focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0f172a] border-t border-gray-800 absolute w-full shadow-2xl transition-all duration-300 origin-top transform scale-y-0 opacity-0">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html"
+                    class="block px-3 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-neon-blue rounded-lg">Home</a>
+                <a href="index.html#services"
+                    class="block px-3 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-neon-blue rounded-lg">Solutions</a>
+                <a href="career.html"
+                    class="block px-3 py-3 text-base font-medium text-neon-blue bg-white/5 rounded-lg">Career</a>
+                <a href="about.html"
+                    class="block px-3 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-neon-blue rounded-lg">About</a>
+                <a href="index.html#contact"
+                    class="block px-3 py-3 text-base font-bold text-neon-blue bg-white/5 rounded-lg border border-neon-blue/20">Contact
+                    Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="relative pt-32 pb-12 text-center px-4">
+        <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-6">
+            Join Our <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-purple">Team</span>
+        </h1>
+        <p class="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            Build your future with AceGlory. We are looking for creative minds, passionate developers, and dynamic sales
+            leaders.
+        </p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto pb-24 px-4 sm:px-6">
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+            <!-- Left Column: Openings -->
+            <div class="space-y-12">
+
+                <!-- Section: Featured Jobs -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="h-8 w-1 bg-neon-blue rounded-full"></div>
+                        <h2 class="text-2xl font-bold text-white">Current Openings</h2>
+                    </div>
+
+                    <!-- 1. Business Development Executive -->
+                    <div class="glass-card p-6 rounded-2xl group cursor-pointer"
+                        onclick="document.getElementById('c_position').value='Business Development Executive'; document.getElementById('careerForm').scrollIntoView({behavior: 'smooth'});">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-neon-blue transition">Business
+                                    Development Executive</h3>
+                                <p class="text-slate-400 text-sm mt-1">Exp: 0-6 Months / Fresher</p>
+                            </div>
+                            <span
+                                class="bg-white/5 border border-white/10 text-slate-300 text-xs px-2 py-1 rounded">On-site
+                                (Palanpur)</span>
+                        </div>
+                        <p class="text-slate-300 mt-3 text-sm">We are seeking an energetic Sales Executive for Lead
+                            Generation, Client Acquisition, and Market Analysis. Grow your career in a fast-paced agency
+                            environment.</p>
+                    </div>
+
+                    <!-- 2. Full Stack Developer -->
+                    <div class="glass-card p-6 rounded-2xl group cursor-pointer"
+                        onclick="document.getElementById('c_position').value='Full Stack Developer'; document.getElementById('careerForm').scrollIntoView({behavior: 'smooth'});">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-neon-blue transition">Full
+                                    Stack Developer</h3>
+                                <p class="text-slate-400 text-sm mt-1">Exp: 1-3 Years</p>
+                            </div>
+                            <span
+                                class="bg-white/5 border border-white/10 text-slate-300 text-xs px-2 py-1 rounded">On-site</span>
+                        </div>
+                        <p class="text-slate-300 mt-3 text-sm">Proficient in MERN Stack (React, Node.js) and Python.
+                            Experience with databases is a must.</p>
+                    </div>
+
+                    <!-- 3. UI/UX Designer -->
+                    <div class="glass-card p-6 rounded-2xl group cursor-pointer"
+                        onclick="document.getElementById('c_position').value='UI/UX Designer'; document.getElementById('careerForm').scrollIntoView({behavior: 'smooth'});">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-purple-400 transition">UI/UX
+                                    Designer</h3>
+                                <p class="text-slate-400 text-sm mt-1">Exp: 0-2 Years</p>
+                            </div>
+                            <span
+                                class="bg-white/5 border border-white/10 text-slate-300 text-xs px-2 py-1 rounded">Remote/Hybrid</span>
+                        </div>
+                        <p class="text-slate-300 mt-3 text-sm">Create stunning interfaces using Figma. Knowledge of
+                            Adobe Suite and modern design trends required.</p>
+                    </div>
+
+                    <!-- 4. Digital Marketing -->
+                    <div class="glass-card p-6 rounded-2xl group cursor-pointer"
+                        onclick="document.getElementById('c_position').value='Digital Marketing Executive'; document.getElementById('careerForm').scrollIntoView({behavior: 'smooth'});">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-green-400 transition">Digital
+                                    Marketing Executive</h3>
+                                <p class="text-slate-400 text-sm mt-1">Exp: Fresher - 1 Year</p>
+                            </div>
+                            <span
+                                class="bg-white/5 border border-white/10 text-slate-300 text-xs px-2 py-1 rounded">On-site</span>
+                        </div>
+                        <p class="text-slate-300 mt-3 text-sm">Manage SEO campaigns, Social Media content, and Google
+                            Ads strategies.</p>
+                    </div>
+                </div>
+
+                <!-- Section: Internships -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3 mb-6 pt-6">
+                        <div class="h-8 w-1 bg-yellow-400 rounded-full"></div>
+                        <h2 class="text-2xl font-bold text-white">Internship Programs</h2>
+                    </div>
+
+                    <!-- Free Internship -->
+                    <div class="glass-card p-6 rounded-2xl relative overflow-hidden group cursor-pointer border-l-4 border-l-yellow-400"
+                        onclick="document.getElementById('c_position').value='Internship - Free (15 Days)'; document.getElementById('careerForm').scrollIntoView({behavior: 'smooth'});">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-white group-hover:text-yellow-400 transition">1. Free
+                                Internship</h3>
+                            <span
+                                class="bg-yellow-500/20 text-yellow-400 text-xs font-bold px-2 py-1 rounded border border-yellow-500/20">15
+                                DAYS</span>
+                        </div>
+                        <p class="text-slate-300 text-sm mb-3">Gain hands-on experience in Web Development, Python, or
+                            AI/ML.</p>
+                        <div class="flex items-center text-slate-400 text-xs gap-3">
+                            <span><i class="fas fa-laptop mr-1"></i> Remote</span>
+                            <span><i class="fas fa-certificate mr-1"></i> Certificate</span>
+                        </div>
+                    </div>
+
+                    <!-- Paid Internship -->
+                    <div class="glass-card p-6 rounded-2xl relative overflow-hidden group cursor-pointer border-l-4 border-l-neon-pink"
+                        onclick="document.getElementById('c_position').value='Internship - Paid (3 Months)'; document.getElementById('careerForm').scrollIntoView({behavior: 'smooth'});">
+                        <div
+                            class="absolute top-0 right-0 bg-neon-pink text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg">
+                            PAID PROGRAM</div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon-pink transition">2.
+                                Professional Internship</h3>
+                            <span
+                                class="bg-pink-500/20 text-pink-400 text-xs font-bold px-2 py-1 rounded border border-pink-500/20">3
+                                MONTHS</span>
+                        </div>
+                        <p class="text-slate-300 text-sm mb-3">Deep dive into real-world projects with mentorship. Ideal
+                            for final year students.</p>
+                        <div class="flex items-center text-slate-400 text-xs gap-3">
+                            <span><i class="fas fa-building mr-1"></i> On-site / Remote</span>
+                            <span><i class="fas fa-money-bill-wave mr-1"></i> Stipend</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Application Form -->
+            <div class="relative">
+                <div class="glass-panel p-6 rounded-2xl sticky top-28 border-t border-white/10 shadow-2xl">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-neon-blue/10 blur-[40px] rounded-full pointer-events-none">
+                    </div>
+
+                    <h2 class="text-xl font-bold text-white mb-1">Apply Now</h2>
+                    <p class="text-slate-400 text-xs mb-4">Fill out the form below to kickstart your journey with us.</p>
+
+                    <form id="careerForm" onsubmit="submitCareer(event)" class="space-y-4 relative z-10">
+                        <div class="group">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Full Name</label>
+                            <input type="text" id="c_name" required
+                                class="clay-input w-full px-3.5 py-2.5 rounded-lg outline-none transition text-sm"
+                                placeholder="John Doe">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="group">
+                                <label
+                                    class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Email</label>
+                                <input type="email" id="c_email" required
+                                    class="clay-input w-full px-3.5 py-2.5 rounded-lg outline-none transition text-sm"
+                                    placeholder="john@example.com">
+                            </div>
+                            <div class="group">
+                                <label
+                                    class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Phone</label>
+                                <input type="tel" id="c_phone" required
+                                    class="clay-input w-full px-3.5 py-2.5 rounded-lg outline-none transition text-sm"
+                                    placeholder="+91 99999 99999">
+                            </div>
+                        </div>
+
+                        <div class="group">
+                            <label
+                                class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Position</label>
+                            <div class="relative">
+                                <select id="c_position"
+                                    class="clay-select w-full px-3.5 py-2.5 rounded-lg outline-none transition text-sm appearance-none cursor-pointer">
+                                    <optgroup label="Priority Hiring" class="bg-[#020617]">
+                                        <option value="Business Development Executive" selected class="bg-[#020617]">Business Development Executive (Sales)</option>
+                                    </optgroup>
+                                    <optgroup label="Development & Design" class="bg-[#020617]">
+                                        <option value="Full Stack Developer" class="bg-[#020617]">Full Stack Developer</option>
+                                        <option value="UI/UX Designer" class="bg-[#020617]">UI/UX Designer</option>
+                                        <option value="Digital Marketing Executive" class="bg-[#020617]">Digital Marketing Executive</option>
+                                        <option value="Android Developer" class="bg-[#020617]">Android Developer</option>
+                                    </optgroup>
+                                    <optgroup label="Internships" class="bg-[#020617]">
+                                        <option value="Internship - Free (15 Days)" class="bg-[#020617]">Internship - Free (15 Days)</option>
+                                        <option value="Internship - Paid (3 Months)" class="bg-[#020617]">Internship - Paid (3 Months)</option>
+                                    </optgroup>
+                                    <option class="bg-[#020617]">Other Inquiry</option>
+                                </select>
+                                <div
+                                    class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-slate-400">
+                                    <i class="fas fa-chevron-down text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="group">
+                            <label
+                                class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Experience / Education</label>
+                            <input type="text" id="c_exp" placeholder="e.g. Fresher / B.Tech Final Year"
+                                class="clay-input w-full px-3.5 py-2.5 rounded-lg outline-none transition text-sm">
+                        </div>
+
+                        <div class="group">
+                            <label
+                                class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Portfolio / Resume Link</label>
+                            <input type="url" id="c_link" placeholder="Google Drive Link / LinkedIn / GitHub" required
+                                class="clay-input w-full px-3.5 py-2.5 rounded-lg outline-none transition text-sm">
+                            <p class="text-[10px] text-slate-500 mt-1">*Ensure the link is publicly accessible</p>
+                        </div>
+
+                        <button type="submit"
+                            class="clay-btn w-full py-3 rounded-lg font-bold text-sm bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md flex justify-center items-center gap-2">
+                            <span>Submit Application</span> <i class="fas fa-paper-plane text-xs"></i>
+                        </button>
+                        
+                        <div id="form-message" class="hidden p-3 rounded-lg text-xs font-semibold border text-center transition-all duration-300"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (Simplified) -->
+    <footer class="bg-[#020617] text-white py-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-600 text-sm">
+                &copy; 2026 AceGlory Innovations. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- IMPORTANT: DYNAMIC API URL CONFIGURATION ---
+        const API_URL = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.protocol === "file:")
+            ? "http://127.0.0.1:5000"
+            : "https://ytmusicdownloder.pythonanywhere.com";
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        if (btn && menu) {
+            btn.addEventListener('click', () => {
+                if (menu.classList.contains('hidden')) {
+                    menu.classList.remove('hidden');
+                    setTimeout(() => {
+                        menu.classList.remove('scale-y-0', 'opacity-0');
+                        menu.classList.add('scale-y-100', 'opacity-100');
+                    }, 10);
+                } else {
+                    menu.classList.remove('scale-y-100', 'opacity-100');
+                    menu.classList.add('scale-y-0', 'opacity-0');
+                    setTimeout(() => {
+                        menu.classList.add('hidden');
+                    }, 300);
+                }
+            });
+        }
+
+        // Theme Logic
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('light-mode');
+            const isLight = body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcons(isLight);
+        }
+
+        function updateThemeIcons(isLight) {
+            const btn = document.getElementById('theme-toggle');
+            const mobileIcon = document.querySelector('.mobile-theme-icon');
+            const iconHtml = isLight ? '<i class="fas fa-moon text-xl text-slate-700"></i>' : '<i class="fas fa-sun text-xl"></i>';
+            if (btn) btn.innerHTML = iconHtml;
+            if (mobileIcon) mobileIcon.className = isLight ? "fas fa-moon text-xl text-slate-700" : "fas fa-sun text-xl text-white";
+        }
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+            updateThemeIcons(true);
+        }
+
+        // Form Submission
+        async function submitCareer(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+            btn.disabled = true;
+
+            const formMsg = document.getElementById('form-message');
+            formMsg.classList.add('hidden');
+
+            const data = {
+                name: document.getElementById('c_name').value,
+                email: document.getElementById('c_email').value,
+                phone: document.getElementById('c_phone').value,
+                position: document.getElementById('c_position').value,
+                experience: document.getElementById('c_exp').value,
+                portfolio_link: document.getElementById('c_link').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/api/career`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    formMsg.className = "p-4 rounded-xl text-sm font-semibold border text-center transition-all duration-300 bg-green-500/10 text-green-400 border-green-500/20";
+                    formMsg.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Application Submitted Successfully!';
+                    formMsg.classList.remove('hidden');
+                    e.target.reset();
+                    setTimeout(() => formMsg.classList.add('hidden'), 5000);
+                } else {
+                    formMsg.className = "p-4 rounded-xl text-sm font-semibold border text-center transition-all duration-300 bg-red-500/10 text-red-400 border-red-500/20";
+                    formMsg.innerHTML = '<i class="fas fa-exclamation-circle mr-2"></i> Error: ' + result.message;
+                    formMsg.classList.remove('hidden');
+                }
+            } catch (error) {
+                formMsg.className = "p-4 rounded-xl text-sm font-semibold border text-center transition-all duration-300 bg-red-500/10 text-red-400 border-red-500/20";
+                formMsg.innerHTML = '<i class="fas fa-exclamation-circle mr-2"></i> Connection Error. Please try again later.';
+                formMsg.classList.remove('hidden');
+                console.error(error);
+            } finally {
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>
